@@ -223,6 +223,27 @@ dialog.vd::backdrop{background:rgba(16,24,40,.62)}
 .vdbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;background:#fff}
 .vdbar p{font-size:13px;line-height:1.4;color:#667085}
 .vdbar p b{font-weight:600;color:var(--ink)}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ringR{0%{box-shadow:0 0 0 3px #FEF3F2,0 0 0 3px rgba(240,68,56,.45)}100%{box-shadow:0 0 0 3px #FEF3F2,0 0 0 16px rgba(240,68,56,0)}}
+@keyframes ringA{0%{box-shadow:0 0 0 3px #FFFAEB,0 0 0 3px rgba(247,144,9,.45)}100%{box-shadow:0 0 0 3px #FFFAEB,0 0 0 16px rgba(247,144,9,0)}}
+@keyframes flashA{0%{background:#FEF0C7}100%{background:rgba(254,240,199,0)}}
+@keyframes flash{0%{background:#D1FADF}100%{background:rgba(209,250,223,0)}}
+@keyframes pop{0%{transform:scale(.8);opacity:.3}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px #101828,0 0 18px 1px rgba(255,138,61,.28)}50%{box-shadow:0 0 0 1px #101828,0 0 18px 1px rgba(240,69,155,.28)}}
+.rise{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+.ev.urgent.pulse{animation:rise .38s cubic-bezier(.2,.7,.2,1) both,ringR 1.1s .35s ease-out 1}
+.ev.warn.pulse{animation:rise .38s cubic-bezier(.2,.7,.2,1) both,ringA 1.1s .35s ease-out 1}
+.flash,.flashA{border-radius:4px;margin-left:-4px;padding-left:4px}.flash{animation:flash 1.6s ease-out 1}.flashA{animation:flashA 1.6s ease-out 1}
+.pop{display:inline-flex;animation:pop .45s cubic-bezier(.2,.7,.2,1) 1}
+.opt.best{animation:glow 6s ease-in-out infinite}
+.opt,.chip,.qi,.btn,.lnk{transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s}
+.hero .wrap>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>:nth-child(2){animation-delay:.08s}.hero .wrap>:nth-child(3){animation-delay:.16s}.hero .wrap>:nth-child(4){animation-delay:.24s}
+.stage{animation:rise .7s .3s cubic-bezier(.2,.7,.2,1) both}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -424,19 +445,29 @@ function drawCrm(){
 }
 
 function draw(){drawQueue();drawMgr();drawChat();drawCrm()}
+const anim=(sel,c)=>document.querySelectorAll(sel).forEach(e=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)});
+const afterAct=k=>{
+  if(k==="ask")anim("#mgr .wait","rise");
+  if(k==="ans"){anim("#mgr .ev","rise");anim("#mgr .ev.urgent,#mgr .ev.warn","pulse");anim("#mgr .pol,#mgr .rec","rise");anim("#crm dd.hot","flashA")}
+  if(k==="pend")anim("#mgr .reason","rise");
+  if(k==="dec"){anim("#decided","rise");anim("#crm dd.new","flash");anim(`[data-sel="${sel}"] .st`,"pop");anim("#crm .st","pop")}
+  if(k==="exc")anim("#excCard","rise");
+  if(k==="excd"){anim("#mgr .card","rise");anim("#crm dd.new","flash");anim(`[data-sel="${sel}"] .st`,"pop");anim("#crm .st","pop")}
+  if(k==="sel")anim("#mgr>*","rise");
+};
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const x=cur(),s=S();
-  if(t.id==="ask"){s.step=1;draw();live(`Agent asked ${x.first} for the next step.`);$("h-chat").focus()}
-  else if(t.dataset.ans){s.ans=t.dataset.ans;s.step=2;draw();live(`${x.first} answered. The evidence and a recommendation are ready for Sofie.`);$("h-mgr").focus()}
-  else if(t.dataset.dec==="release"){s.pending=true;draw();$("rsn").focus()}
-  else if(t.dataset.dec){s.dec=t.dataset.dec;s.pending=false;s.step=3;draw();live(`${D[s.dec].t}. CRM and partner updated.`);$("decided").focus()}
-  else if(t.id==="confirmRelease"){s.reason=$("rsn").value;s.dec="release";s.pending=false;s.step=3;draw();live("Released to the direct team. CRM and partner updated.");$("decided").focus()}
+  if(t.id==="ask"){s.step=1;draw();afterAct("ask");live(`Agent asked ${x.first} for the next step.`);$("h-chat").focus()}
+  else if(t.dataset.ans){s.ans=t.dataset.ans;s.step=2;draw();afterAct("ans");live(`${x.first} answered. The evidence and a recommendation are ready for Sofie.`);$("h-mgr").focus()}
+  else if(t.dataset.dec==="release"){s.pending=true;draw();afterAct("pend");$("rsn").focus()}
+  else if(t.dataset.dec){s.dec=t.dataset.dec;s.pending=false;s.step=3;draw();afterAct("dec");live(`${D[s.dec].t}. CRM and partner updated.`);$("decided").focus()}
+  else if(t.id==="confirmRelease"){s.reason=$("rsn").value;s.dec="release";s.pending=false;s.step=3;draw();afterAct("dec");live("Released to the direct team. CRM and partner updated.");$("decided").focus()}
   else if(t.id==="cancelRelease"){s.pending=false;draw();$("h-mgr").focus()}
-  else if(t.id==="reqExc"){s.exc="requested";draw();live(`${x.first} requested an exception. It's waiting for Sofie.`);$("excCard").focus()}
-  else if(t.dataset.exc){s.exc=t.dataset.exc;draw();live(s.exc==="granted"?"Exception granted.":"Decision kept.");$("h-mgr").focus()}
+  else if(t.id==="reqExc"){s.exc="requested";draw();afterAct("exc");live(`${x.first} requested an exception. It's waiting for Sofie.`);$("excCard").focus()}
+  else if(t.dataset.exc){s.exc=t.dataset.exc;draw();afterAct("excd");live(s.exc==="granted"?"Exception granted.":"Decision kept.");$("h-mgr").focus()}
   else if(t.dataset.undo==="dec"){s.dec=null;s.reason=null;s.exc=null;s.step=2;draw();live("Decision cleared.");$("h-mgr").focus()}
   else if(t.dataset.undo==="ans"){s.ans=null;s.step=1;draw();live("Answer cleared.");$("h-chat").focus()}
-  else if(t.dataset.sel){sel=t.dataset.sel;draw();live(`${cur().acct} selected.`)}
+  else if(t.dataset.sel){sel=t.dataset.sel;draw();afterAct("sel");live(`${cur().acct} selected.`)}
   else if(t.id==="reset"){st=fresh();sel="vanterra";seen={};draw();live("Started again.")}
 });
 draw();
@@ -450,6 +481,15 @@ document.getElementById("watch").addEventListener("click",()=>{if(d.showModal){d
 document.getElementById("vclose").addEventListener("click",()=>d.close());
 d.addEventListener("click",e=>{if(e.target===d)d.close()});
 d.addEventListener("close",()=>{v.pause();document.getElementById("watch").focus()});
+}
+
+{
+const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!rm&&"IntersectionObserver" in window){
+  const els=[...document.querySelectorAll(".story .sec-h,.steps li,.lesson,.brief .sec-h,.cols>div")];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  els.forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("rv");el.style.transitionDelay=(i%4)*60+"ms";io.observe(el)}});
+}
 }
 </script>
 </body>
