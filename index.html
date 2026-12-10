@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <header class="band top"><div class="wrap">
   <h1>Registrations about to lose protection</h1>
-  <p>Introw already screens every registration for channel conflict and reminds partners about stalled deals. What I couldn't find in its public docs is the vendor's decision when a partner's protection is about to run out. In this concept the agent prepares that decision: it asks the partner for the next step, checks the answer against the CRM and hands the partner manager a recommendation to approve.</p>
+  <p>Introw already screens registrations for channel conflict, reminds partners about stalled deals, and describes alerting the partner manager before deal protection expires so they can approve an extension. This concept prototypes the step before that alert: the agent asks the partner for a dated next step in chat, checks the answer against the CRM and hands the partner manager a recommendation, with any mismatch flagged.</p>
   <p class="note">Concept by Malick Manso for the Product Owner role at Introw, based on Introw's public docs as read in December 2026. Companies, people, policy and numbers are fictional sample data; not affiliated with Introw.</p>
   <ol class="rail" id="rail" aria-label="Progress for the selected registration"></ol>
   <div class="ctl"><span id="act"></span><button class="btn ghost" id="reset">Start again</button></div>
@@ -110,7 +110,7 @@ button{font:inherit;cursor:pointer}
 <main class="band desk"><div class="wrap grid">
   <section class="pan" aria-labelledby="h-mgr">
     <div class="ph"><h2 id="h-mgr" tabindex="-1">Sofie Claes</h2><span>Partner manager, Northbeam</span></div>
-    <div class="pb"><p class="qh">Protected registrations ending within 14 days</p><ul class="q" id="queue"></ul><div id="mgr"></div></div>
+    <div class="pb"><p class="qh">Protected registrations ending within 14 days (sample policy)</p><ul class="q" id="queue"></ul><div id="mgr"></div></div>
   </section>
   <section class="pan" aria-labelledby="h-chat">
     <div class="ph"><h2 id="h-chat" tabindex="-1">Shared Slack channel</h2><span id="chan"></span></div>
@@ -135,14 +135,14 @@ button{font:inherit;cursor:pointer}
 <section class="band brief"><div class="wrap">
   <h2>The brief behind it, short enough to read</h2>
   <div class="cols">
-    <div><h3>What already exists</h3><ul><li>Channel conflict screening when a partner registers, with approve, decline or link in the submissions inbox</li><li>Reminder emails to partners when a deal sits too long in one stage</li><li>A partner-side skill that warns partners their protection is close to expiring</li></ul></div>
-    <div><h3>The gap</h3><p>In the public docs I couldn't find who owns the moment protection runs out on the vendor side. A reminder email tells the partner to act, but nothing decides whether a quiet deal deserves more time, should go back to the direct team, or should simply lose protection. Partners who don't hear anything assume the worst; deals that nobody works stay locked.</p></div>
+    <div><h3>What already exists</h3><ul><li>Channel conflict screening when a partner registers, with approve, decline or link in the submissions inbox</li><li>Reminder emails to partners when a deal sits too long in one stage</li><li>A partner-side skill that warns partners their protection is close to expiring</li><li>Your glossary's example of alerting the partner manager before protection ends, to approve an extension based on meetings and stage progress</li></ul></div>
+    <div><h3>What this adds</h3><p>An extension decision is only as good as its evidence. Before the manager is asked, the agent asks the partner one question in their own channel and checks the answer against the CRM. If the partner says a demo is booked and nothing is logged, the manager sees that before extending. This is an interaction to test on top of what you already describe, not a new capability.</p></div>
     <div><h3>Bet</h3><p>Before protection ends, the agent asks the partner one question in the channel they already use, checks the answer against the CRM and applies the vendor's written policy. The partner manager gets a short queue of recommendations, and approves or overrides each one in a click.</p></div>
     <div><h3>In scope / out of scope</h3><ul><li>In: registrations ending within 14 days, one question to the partner, CRM evidence check, three outcomes, write-back and notifications</li><li>Out: changing the policy itself, commission impact, approving without a human</li></ul></div>
     <div><h3>What I'd measure</h3><ul><li>Share of expiring registrations decided before they expire</li><li>Time for partners to answer the question</li><li>Close rate of extended deals, to see whether extensions were earned</li><li>How often managers override the recommendation</li><li>Registrations per active partner the next quarter, as a trust signal</li></ul></div>
     <div><h3>Assumptions, and how I'd test them in two weeks</h3><ul><li>Expiries pass without a decision today: count expired registrations in the last quarter at three customers, and how many had any vendor action</li><li>Vendors have an extension policy: ask the same customers for their program guide</li><li>Partners answer in chat: send the question by hand to ten partners and time the replies</li><li>Managers trust CRM-backed recommendations: walk three of them through their last expiry, then show this</li></ul></div>
   </div>
-  <p class="foot">Built with Claude by Malick Manso. Version 2: my first concept covered conflict triage at registration, which I then found Introw already ships, so I moved to the gap above. Fictional sample data throughout. malickmanso.com</p>
+  <p class="foot">Built with Claude by Malick Manso. Fictional sample data and sample policy throughout. malickmanso.com</p>
 </div></section>
 
 <script>
