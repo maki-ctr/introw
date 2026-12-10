@@ -213,6 +213,16 @@ a:hover{text-decoration-color:var(--ink)}
  .steps li{grid-template-columns:40px minmax(0,1fr)}
  .lesson{font-size:19px}
 }
+
+/* flow video */
+.watch{margin-top:28px}
+.watch .btn{background:#fff}
+dialog.vd{width:min(1120px,94vw);max-width:none;border:0;padding:0;border-radius:16px;background:#101828;box-shadow:0 32px 64px -24px rgba(16,24,40,.5);overflow:hidden}
+dialog.vd::backdrop{background:rgba(16,24,40,.62)}
+.vd video{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#101828}
+.vdbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;background:#fff}
+.vdbar p{font-size:13px;line-height:1.4;color:#667085}
+.vdbar p b{font-weight:600;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -223,7 +233,12 @@ a:hover{text-decoration-color:var(--ink)}
   <h1>Before the protection alert</h1>
   <p class="intro">Introw describes alerting the partner manager before a partner's deal protection expires, so they can approve an extension. This concept prototypes the step before that alert: the agent asks the partner for a dated next step in chat, checks the answer against the CRM and hands the manager a recommendation, with any mismatch flagged. <a href="#story">How this concept got here</a>, including two wrong turns.</p>
   <p class="note">Concept by Malick Manso for the Product Owner role at Introw, based on Introw's public docs and website as read in December 2026. Companies, people, policy and numbers are fictional sample data. Not affiliated with Introw.</p>
+  <p class="watch"><button class="btn sec" id="watch" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.6 5.6l3.8 2.4-3.8 2.4z" fill="currentColor"/></svg>Watch the 30-second flow</button></p>
 </div></header>
+<dialog class="vd" id="vdlg" aria-labelledby="vdt">
+  <div class="vdbar"><p id="vdt"><b>The flow in 30 seconds</b> · silent screen recording of this prototype</p><button class="btn sec" id="vclose" type="button">Close</button></div>
+  <video id="vid" src="flow.mp4" poster="poster.jpg" controls playsinline preload="none" muted aria-describedby="vdt"></video>
+</dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#F0459B"/></linearGradient></defs></svg>
 <main class="stage" aria-label="Clickable prototype"><div class="app">
@@ -425,6 +440,16 @@ document.addEventListener("click",e=>{
   else if(t.id==="reset"){st=fresh();sel="vanterra";seen={};draw();live("Started again.")}
 });
 draw();
+}
+</script>
+
+<script>
+{
+const d=document.getElementById("vdlg"),v=document.getElementById("vid");
+document.getElementById("watch").addEventListener("click",()=>{if(d.showModal){d.showModal()}else{d.setAttribute("open","")}const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+document.getElementById("vclose").addEventListener("click",()=>d.close());
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+d.addEventListener("close",()=>{v.pause();document.getElementById("watch").focus()});
 }
 </script>
 </body>
