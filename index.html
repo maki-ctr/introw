@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7XW049P23"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M7XW049P23');</script>
 <style>
 :root{color-scheme:light;--ink:#101828;--mut:#666666;--ter:#A1A1AA;--surf:#F8F7F4;--line:#EAEBED;--line2:#D0D5DD;--ai:#6840FF;
 --ok:#027A48;--okb:#ECFDF3;--okl:#ABEFC6;--warn:#B54708;--warnb:#FFFAEB;--warnl:#FEDF89;--urg:#B42318;--urgb:#FEF3F2;--urgl:#FECDCA;--neu:#475467;--neub:#F2F4F7;
@@ -502,6 +504,24 @@ document.getElementById("watch").addEventListener("click",()=>{if(d.showModal){d
 document.getElementById("vclose").addEventListener("click",()=>d.close());
 d.addEventListener("click",e=>{if(e.target===d)d.close()});
 d.addEventListener("close",()=>{v.pause();document.getElementById("watch").focus()});
+}
+
+{
+const ev=(n,p)=>{try{if(window.gtag)gtag("event",n,p||{})}catch(_){}};
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,deal=(document.querySelector('[aria-current="true"]')||{}).dataset;const id=deal?deal.sel:"";
+  if(t.id==="watch")ev("concept_video_play");
+  else if(t.id==="ask")ev("concept_ask",{deal:id});
+  else if(d.ans)ev("concept_answer",{deal:id,answer:d.ans});
+  else if(d.dec&&d.dec!=="release")ev("concept_decision",{deal:id,decision:d.dec});
+  else if(t.id==="confirmRelease")ev("concept_decision",{deal:id,decision:"release"});
+  else if(t.id==="reqExc")ev("concept_exception_request",{deal:id});
+  else if(d.exc)ev("concept_exception_result",{deal:id,result:d.exc});
+  else if(d.sel)ev("concept_select_deal",{deal:d.sel});
+  else if(t.id==="reset")ev("concept_reset");
+  else if(t.closest(".talk")){const h=t.getAttribute("href")||"";ev("contact_click",{method:h.startsWith("mailto")?"email":h.includes("linkedin")?"linkedin":h.endsWith(".pdf")?"cv":"other"})}
+  else if(t.closest(".foot"))ev("contact_click",{method:"website"});
+},true);
 }
 
 {
