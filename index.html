@@ -119,16 +119,14 @@ a:hover{text-decoration-color:var(--ink)}
 .lbs{display:block;font-size:12px;line-height:1.4;color:#667085}
 .rec{display:grid;gap:10px}
 .opts{display:grid;gap:8px}
-.opt{display:grid;grid-template-columns:16px minmax(0,1fr);gap:2px 12px;width:100%;border:1px solid #D0D5DD;border-radius:8px;background:#fff;text-align:left;padding:12px 14px;transition:background .15s}
+.opt{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;width:100%;border:1px solid #D0D5DD;border-radius:8px;background:#fff;text-align:left;padding:12px 14px;transition:background .15s}
 .opt:hover{background:#F9FAFB}
-.radio{grid-row:1/3;width:16px;height:16px;border-radius:50%;border:1px solid #D0D5DD;background:#fff;margin-top:2px}
-.opt:hover .radio{border-color:#98A2B3}
+.opt:hover{border-color:#98A2B3}
 .opt[aria-expanded="true"]{border-color:var(--ink);background:#F9FAFB}
-.opt[aria-expanded="true"] .radio{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
 .ot{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
 .opt b{font:600 14px/1.4 var(--sans)}
 .od{font-size:14px;line-height:1.5;color:#667085}
-.opt.best{border-color:var(--ink)}
+.opt.best{border-color:#9B8AFB}
 .reason{display:grid;gap:10px;padding:14px;border-radius:8px;background:#F9FAFB;border:1px solid var(--line)}
 .reason label{font:500 14px/1.4 var(--sans);color:#344054}
 .reason select{height:40px;font-size:14px;border-radius:8px;border:1px solid #D0D5DD;padding:0 36px 0 12px;box-shadow:0 1px 2px rgba(16,24,40,.05);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center/16px;appearance:none;-webkit-appearance:none;width:100%;text-overflow:ellipsis}
@@ -165,6 +163,7 @@ a:hover{text-decoration-color:var(--ink)}
 .chat .lnk{margin-left:42px;justify-self:start}
 .empty{text-align:center;color:#667085;font-size:14px;line-height:1.5;padding:24px 8px;max-width:30ch;margin:0 auto}
 .chat .cnote{padding-left:42px;margin-top:-8px}
+.role{padding-left:42px;margin:-4px 0 -8px;font:500 12px/1.4 var(--sans);color:#6840FF}
 
 /* crm */
 .crm{display:grid;gap:16px}
@@ -179,7 +178,10 @@ a:hover{text-decoration-color:var(--ink)}
 /* story */
 .story{background:linear-gradient(#FFF4EB,var(--surf) 120px) var(--surf);padding:104px 0 96px;margin-top:96px}
 .sec-h{font-family:var(--serif);font-size:36px;line-height:1.2;letter-spacing:-.005em;max-width:24ch;text-wrap:balance}
-.steps{list-style:none;margin:40px 0 0;padding:0;max-width:760px;counter-reset:s}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start;margin-top:40px}
+.sg .lesson{margin-top:0;position:sticky;top:32px}
+@media(max-width:1000px){.sg{grid-template-columns:minmax(0,1fr);gap:40px}.sg .lesson{position:static}}
+.steps{list-style:none;margin:0;padding:0;max-width:760px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line);counter-increment:s;color:#344054;text-wrap:pretty}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s);font-family:var(--serif);font-size:40px;line-height:1;color:var(--ink)}
@@ -193,8 +195,14 @@ a:hover{text-decoration-color:var(--ink)}
 .cols p{color:#344054;max-width:60ch;text-wrap:pretty}
 .cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:60ch}
 .cols li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;color:#344054;font-size:15px;line-height:1.55}
-.cols li::before{content:"";width:24px;height:24px;border-radius:7px;background:var(--okb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23027A48' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M5.4 8.1l1.8 1.8 3.4-3.7'/%3E%3C/svg%3E") no-repeat center/14px}
+.cols li::before{content:"";width:6px;height:6px;border-radius:50%;background:#98A2B3;margin:10px 0 0 9px}
+.cols ul.chk li::before{margin:0;width:24px;height:24px;border-radius:7px;background:var(--okb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23027A48' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M5.4 8.1l1.8 1.8 3.4-3.7'/%3E%3C/svg%3E") no-repeat center/14px}
+.talk{padding:24px 0 96px}
+.talk-p{margin-top:12px;color:#344054;max-width:60ch}
+.talk-l{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.talk-l .btn{text-decoration:none}
 .foot{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13px;color:var(--mut)}
+.foot a{color:var(--mut)}
 
 @media(max-width:600px){
  .wrap,.stage{padding:0 16px}
@@ -205,11 +213,11 @@ a:hover{text-decoration-color:var(--ink)}
  .hero h1{font-size:36px}
  .sec-h{font-size:30px}
  .cols{grid-template-columns:minmax(0,1fr);gap:40px}
- .story{padding:72px 0;margin-top:64px}.brief{padding:72px 0 56px}
+ .story{padding:72px 0;margin-top:64px}.brief{padding:72px 0 56px}.talk{padding:8px 0 64px}
  .cols3{padding:8px;gap:8px}.col{gap:8px}
  .review .pb{padding:16px}
  .kv{grid-template-columns:96px minmax(0,1fr)}
- .chips{padding-left:0}.chat .lnk,.chat .cnote{margin-left:0;padding-left:0}
+ .chips,.role{padding-left:0}.chat .lnk,.chat .cnote{margin-left:0;padding-left:0}
  .steps li{grid-template-columns:40px minmax(0,1fr)}
  .lesson{font-size:19px}
 }
@@ -231,7 +239,7 @@ dialog.vd::backdrop{background:rgba(16,24,40,.62)}
 @keyframes flashA{0%{background:#FEF0C7}100%{background:rgba(254,240,199,0)}}
 @keyframes flash{0%{background:#D1FADF}100%{background:rgba(209,250,223,0)}}
 @keyframes pop{0%{transform:scale(.8);opacity:.3}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 1px #101828,0 0 18px 1px rgba(255,138,61,.28)}50%{box-shadow:0 0 0 1px #101828,0 0 18px 1px rgba(240,69,155,.28)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px #9B8AFB,0 0 16px 1px rgba(104,64,255,.16)}50%{box-shadow:0 0 0 1px #9B8AFB,0 0 16px 1px rgba(240,69,155,.18)}}
 .rise{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
 .ev.urgent.pulse{animation:rise .38s cubic-bezier(.2,.7,.2,1) both,ringR 1.1s .35s ease-out 1}
 .ev.warn.pulse{animation:rise .38s cubic-bezier(.2,.7,.2,1) both,ringA 1.1s .35s ease-out 1}
@@ -252,7 +260,7 @@ dialog.vd::backdrop{background:rgba(16,24,40,.62)}
 
 <header class="hero"><svg class="deco l" width="56" height="40" viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L54 2 40 38 26 24z"/><path d="M54 2L26 24v12l6-7"/></svg><svg class="deco r" width="44" height="32" viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L54 2 40 38 26 24z"/><path d="M54 2L26 24v12l6-7"/></svg><div class="wrap">
   <h1>Before the protection alert</h1>
-  <p class="intro">Introw describes alerting the partner manager before a partner's deal protection expires, so they can approve an extension. This concept prototypes the step before that alert: the agent asks the partner for a dated next step in chat, checks the answer against the CRM and hands the manager a recommendation, with any mismatch flagged. <a href="#story">How this concept got here</a>, including two wrong turns.</p>
+  <p class="intro">Before a partner's deal protection runs out, an agent asks the partner for a dated next step, checks the answer against the CRM and gives the partner manager a recommendation. It's the step before the extension alert Introw already describes. <a href="#story">How this concept got here</a>, including two wrong turns.</p>
   <p class="note">Concept by Malick Manso for the Product Owner role at Introw, based on Introw's public docs and website as read in December 2026. Companies, people, policy and numbers are fictional sample data. Not affiliated with Introw.</p>
   <p class="watch"><button class="btn sec" id="watch" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.6 5.6l3.8 2.4-3.8 2.4z" fill="currentColor"/></svg>Watch the 30-second flow</button></p>
 </div></header>
@@ -292,18 +300,20 @@ dialog.vd::backdrop{background:rgba(16,24,40,.62)}
 
 <section class="story" id="story"><div class="wrap">
   <h2 class="sec-h">How this concept got here, including two wrong turns</h2>
+  <div class="sg">
   <ol class="steps">
     <li><div><b>First version: conflict triage at registration.</b> I built an agent that finds a direct opportunity overlapping a partner's registration and hands the manager a decision. Then I read your docs: Channel Conflict Resolution already screens registrations against direct and partner pipeline, and reviewers approve, decline or link the deal from the submissions inbox.</div></li>
     <li><div><b>Second version: the moment protection runs out.</b> I called it a gap because the product docs I read only showed stalled-deal reminder emails. Your glossary already describes notifying the partner manager before protection ends, to approve an extension based on recent meetings and stage progress.</div></li>
     <li><div><b>This version: no gap claimed.</b> It prototypes the step before that alert: one question to the partner in their own channel, a check of the answer against the CRM, a recommendation the manager can approve or override, and a way for the partner to ask for an exception.</div></li>
   </ol>
   <p class="lesson">What I took from it: read the product's own docs, glossary and release notes before calling anything a gap, and test the problem with customers before building. In the job, the next step after this page would be talking to three partner managers.</p>
+  </div>
 </div></section>
 
 <section class="brief"><div class="wrap">
   <h2 class="sec-h">The brief behind it, short enough to read</h2>
   <div class="cols">
-    <div><h3>What already exists</h3><ul><li>Channel conflict screening at registration, with approve, decline or link</li><li>Reminder emails when a deal sits too long in one stage</li><li>A partner-side skill that warns partners their protection is close to expiring</li><li>The glossary's example of alerting the partner manager before protection ends, to approve an extension</li></ul></div>
+    <div><h3>What already exists</h3><ul class="chk"><li>Channel conflict screening at registration, with approve, decline or link</li><li>Reminder emails when a deal sits too long in one stage</li><li>A partner-side skill that warns partners their protection is close to expiring</li><li>The glossary's example of alerting the partner manager before protection ends, to approve an extension</li></ul></div>
     <div><h3>What this adds</h3><p>An extension decision is only as good as its evidence. Before the manager is asked, the agent asks the partner one question and checks the answer against the CRM. If the partner says a demo is booked and nothing is logged, the manager sees that before extending. An interaction to test on top of what you describe, not a new capability.</p></div>
     <div><h3>How it behaves</h3><ul><li>First question at 14 days, a second reminder at 3 days if there's no answer</li><li>Deals already moving are left alone</li><li>Letting protection lapse is the gentle default; releasing to the direct team needs a reason</li><li>After a lapse or release, the partner can ask for an exception, and the manager decides</li><li>Every outcome leaves a clear state in the CRM: extended, lapsed (kept in history) or released</li></ul></div>
     <div><h3>Out of scope</h3><ul><li>Writing the program policy itself</li><li>Commission impact of each outcome</li><li>Deciding without a human</li></ul></div>
@@ -312,7 +322,17 @@ dialog.vd::backdrop{background:rgba(16,24,40,.62)}
   </div>
 </div></section>
 
-<footer class="foot"><div class="wrap">Built with Claude by Malick Manso. Fictional sample data and sample policy throughout. malickmanso.com</div></footer>
+<section class="talk" aria-labelledby="h-talk"><div class="wrap">
+  <h2 class="sec-h" id="h-talk">If this is useful, let's talk</h2>
+  <p class="talk-p">I'm Malick Manso, applying for the Product Owner role at Introw. EU citizen living in Belgium.</p>
+  <div class="talk-l">
+    <a class="btn" href="https://www.linkedin.com/in/malickmanso" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+    <a class="btn sec" href="mailto:malickmanso@gmail.com">malickmanso@gmail.com</a>
+    <a class="btn sec" href="https://malickmanso.com/malick-manso-cv.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr"> (opens in a new tab)</span></a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">Built with Claude by Malick Manso. Fictional sample data and sample policy throughout. <a href="https://malickmanso.com">malickmanso.com</a></div></footer>
 
 <script>
 {
@@ -349,7 +369,7 @@ const final=(x,s)=>!s.dec?null:s.exc==="granted"?"Extended by exception":{extend
 const SV=p=>'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const I={send:SV('<path d="M14 2L7 9"/><path d="M14 2l-4.5 12L7 9 2 6.5z"/>'),check:SV('<path d="M3.5 8.5l3 3 6-7"/>')};
 const SPK='<svg class="spk" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="url(#aiGrad)" d="M7 1.5c.5 3.3 1.9 4.7 5.2 5.2-3.3.5-4.7 1.9-5.2 5.2-.5-3.3-1.9-4.7-5.2-5.2C5.1 6.2 6.5 4.8 7 1.5z"/><path fill="url(#aiGrad)" d="M12.5 9.5c.2 1.4.8 2 2.2 2.2-1.4.2-2 .8-2.2 2.2-.2-1.4-.8-2-2.2-2.2 1.4-.2 2-.8 2.2-2.2z"/></svg>';
-const FT={"Extended":"ok","Extended by exception":"ok","Lapsing":"","Released":"urgent"};
+const FT={"Extended":"ok","Extended by exception":"ok","Lapsing":"","Released":""};
 
 function drawQueue(){
   $("queue").innerHTML=Q.map(x=>{const s=st[x.id],f=final(x,s),l=lvl(x);
@@ -358,12 +378,13 @@ function drawQueue(){
     return `<li><button class="qi" data-sel="${x.id}" ${x.id===sel?'aria-current="true"':""} aria-label="${x.acct}, ${x.partner}, ${x.onTrack?"on track":f||x.ends+" days of protection left"}"><span class="qn">${x.acct}</span>${badge}<span class="qm">${x.partner}, ${x.stage}, last activity ${x.last} days ago${x.second&&!f?", 2nd reminder":""}</span><span class="bar" aria-hidden="true"><i class="${f?"":l}" style="width:${used}%"></i></span></button></li>`}).join("");
 }
 
+const protTxt=(x,s)=>s.exc==="granted"?"Extended by 14 days (exception)":s.dec==="extend"?`Extended, ends in ${x.ends+30} days`:s.dec==="lapse"?`Ends in ${x.ends} days, not extended`:s.dec==="release"?"Released today":`Ends in ${x.ends} days`;
 function drawMgr(){
   const x=cur(),s=S();let h="";
   $("revname").textContent=x.acct;
   if(x.onTrack){$("mgr").innerHTML=`<div class="card"><strong class="st ok">No action needed</strong><dl class="kv"><dt>Close date</dt><dd>In ${x.close} days</dd><dt>Protection ends</dt><dd>In ${x.ends} days</dd><dt>Last activity</dt><dd>${x.last} days ago</dd></dl><p class="sub">The close date falls before protection ends and the deal is active, so the agent doesn't bother anyone.</p></div>`;return}
   const stepTxt=s.exc==="requested"?"Exception requested by the partner":s.dec?"Step 5 of 5: records updated":s.ans?"Step 4 of 5: your decision":s.step>=1?"Step 2 of 5: waiting for the partner":"Step 1 of 5: expiry flagged";
-  h+=`<div class="sum"><p class="prog">${stepTxt}</p><h3 class="dt">${x.acct}<span><span class="sr">,</span> registered by ${x.partner}</span></h3><dl class="kv"><dt>Deal</dt><dd>${x.deal}, ${fmt(x.value)}</dd><dt>Protection</dt><dd>Ends in ${x.ends} days</dd></dl></div>`;
+  h+=`<div class="sum"><p class="prog">${stepTxt}</p><h3 class="dt">${x.acct}<span><span class="sr">,</span> registered by ${x.partner}</span></h3><dl class="kv"><dt>Deal</dt><dd>${x.deal}, ${fmt(x.value)}</dd><dt>Protection</dt><dd>${protTxt(x,s)}</dd></dl></div>`;
   if(s.step===0){h+=`<div class="actrow"><button class="btn" id="ask">${I.send}${x.second?"Send "+x.first+" a second reminder":"Ask "+x.first+" for the next step"}</button><p class="sub">The agent asks in the partner's channel before this needs your decision.</p></div>`}
   else if(!s.ans){h+=`<p class="wait"><i aria-hidden="true"></i>Waiting for ${x.first}'s answer in the shared channel.</p>`}
   else{
@@ -371,7 +392,7 @@ function drawMgr(){
     h+=`<div class="ev ${tone}"><div class="evh">${a.ok?IC.ok:IC.bad}<span>${a.ok?"Evidence matches":a.flag}</span></div><dl class="kv"><dt>${x.first} says</dt><dd>${a.label}</dd><dt>CRM shows</dt><dd class="cv">${a.crm}</dd></dl></div>`;
     h+=`<p class="pol"><b>Your program policy (sample):</b> ${D[r].pol}</p>`;
     if(!s.dec){
-      h+=`<div class="rec"><h3 class="lbl">What the agent recommends</h3><div class="opts">${Object.entries(D).map(([k,d])=>`<button class="opt ${k===r?"best":""}" data-dec="${k}" ${k==="release"?`aria-expanded="${s.pending?"true":"false"}"`:""}><span class="radio" aria-hidden="true"></span><span class="ot"><b>${d.t}</b>${k===r?`<span class="aib">${SPK}Recommended</span>`:""}</span><span class="od">${d.d}</span></button>`).join("")}</div>`;
+      h+=`<div class="rec"><h3 class="lbl">What the agent recommends</h3><div class="opts">${Object.entries(D).map(([k,d])=>`<button class="opt ${k===r?"best":""}" data-dec="${k}" ${k==="release"?`aria-expanded="${s.pending?"true":"false"}"`:""}><span class="ot"><b>${d.t}</b>${k===r?`<span class="aib">${SPK}Recommended</span>`:""}</span><span class="od">${d.d}</span></button>`).join("")}</div>`;
       if(s.pending) h+=`<div class="reason"><label for="rsn">Reason for releasing (shared with ${x.partner})</label><select id="rsn">${REASONS.map(t=>`<option>${t}</option>`).join("")}</select><div class="row2"><button class="btn" id="confirmRelease">${I.check}Release to the direct team</button><button class="btn sec" id="cancelRelease">Cancel</button></div></div>`;
       h+=`</div>`;
     }else{
@@ -398,7 +419,7 @@ function drawChat(){
   if(x.second) h+=msg("PA","Partner agent","Introw, 11 days ago",`Hi ${x.first}, protection on <b>${x.acct}</b> ends in 14 days. What's the next step, and when?`,true,true)+`<p class="cnote">No answer to the first question.</p>`;
   if(s.step===0){h+=x.second?"":`<p class="empty">The agent posts here when a protected deal needs a dated next step.</p>`;setChat(h);return}
   h+=msg("PA","Partner agent","Introw",x.second?`Second reminder, ${x.first}: protection on <b>${x.acct}</b> ends in ${x.ends} days and nothing has been logged for ${x.last} days. What's the next step, and when?`:`Hi ${x.first}, protection on <b>${x.acct}</b> ends in ${x.ends} days and nothing has been logged for ${x.last} days. What's the next step, and when?`,true);
-  if(!s.ans){h+=`<div class="chips">${Object.entries(x.ans).map(([k,a])=>`<button class="chip" data-ans="${k}">${a.label}</button>`).join("")}</div>`}
+  if(!s.ans){h+=`<p class="role">Reply as ${x.first}, the partner</p><div class="chips">${Object.entries(x.ans).map(([k,a])=>`<button class="chip" data-ans="${k}">${a.label}</button>`).join("")}</div>`}
   else{
     h+=msg(x.ini,x.rep,x.partner,x.ans[s.ans].label);
     h+=msg("PA","Partner agent","Introw","Thanks. I've checked that against the CRM and sent it to Sofie. You'll hear back here.",true);
@@ -409,7 +430,7 @@ function drawChat(){
                release:`Sofie released ${x.acct} to Northbeam's direct team. Reason: ${s.reason}. If the deal moves again, talk to Pieter De Smet about a co-sell.`}[s.dec];
       h+=msg("PA","Partner agent","Introw",t,true);
       if(s.dec!=="extend"){
-        if(!s.exc) h+=`<div class="chips"><button class="chip" id="reqExc">Request an exception</button></div>`;
+        if(!s.exc) h+=`<p class="role">As ${x.first}, the partner, you can push back</p><div class="chips"><button class="chip" id="reqExc">Request an exception</button></div>`;
         else{
           h+=msg(x.ini,x.rep,x.partner,x.exc.ask);
           h+=msg("PA","Partner agent","Introw",s.exc==="requested"?"I've sent your request to Sofie with the evidence.":s.exc==="granted"?`Sofie granted an exception: protection on ${x.acct} is extended by 14 days.`:"Sofie kept her decision. She'll explain on your next call.",true);
@@ -428,7 +449,7 @@ function drawCrm(){
   if(s.ans){const a=x.ans[s.ans];rows.push(["Next step",a.ok?a.crm:"None logged",a.ok?"new":"hot"])}
   if(s.dec==="extend"){rows[5]=["Protection ends",`In ${x.ends+30} days (extended once)`,"new"];badge=`<span class="st ok">Extended</span>`}
   if(s.dec==="lapse"){rows[5]=["Protection ends",`In ${x.ends} days, not extended`,"new"];rows.push(["Registration","Will be kept in history as lapsed","new"]);badge=`<span class="st">Lapsing</span>`}
-  if(s.dec==="release"){rows[0]=["Owner","Pieter De Smet (direct)","new"];rows[5]=["Protection","Released today","new"];rows.push(["Registration","Kept in history as released","new"]);badge=`<span class="st urgent">Released to direct</span>`}
+  if(s.dec==="release"){rows[0]=["Owner","Pieter De Smet (direct)","new"];rows[5]=["Protection","Released today","new"];rows.push(["Registration","Kept in history as released","new"]);badge=`<span class="st">Released to direct</span>`}
   if(s.exc==="granted"){rows[0]=["Owner",`${x.partner} (partner-registered)`,""];rows[5]=["Protection ends","In 14 days (exception)","new"];rows=rows.filter(r=>r[0]!=="Registration");badge=`<span class="st ok">Extended by exception</span>`}
   if(s.dec) rows=rows.map(r=>r[2]==="hot"?[r[0],r[1],""]:r);
   const log=x.onTrack?["Agent checked close date and activity: on track"]:[
@@ -486,7 +507,7 @@ d.addEventListener("close",()=>{v.pause();document.getElementById("watch").focus
 {
 const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!rm&&"IntersectionObserver" in window){
-  const els=[...document.querySelectorAll(".story .sec-h,.steps li,.lesson,.brief .sec-h,.cols>div")];
+  const els=[...document.querySelectorAll(".story .sec-h,.steps li,.lesson,.brief .sec-h,.cols>div,.talk .wrap")];
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("rv");el.style.transitionDelay=(i%4)*60+"ms";io.observe(el)}});
 }
